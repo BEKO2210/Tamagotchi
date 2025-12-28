@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="Dein süßes virtuelles Haustier - ein modernes Tamagotchi-Spiel">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TamaGotchi - Dein virtuelles Haustier</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🐾 TamaGotchi</h1>
+                <div class="stats-mini">
+                    <span class="level-badge">Lvl <span id="level-display">1</span></span>
+                    <button class="menu-btn" id="menu-btn">⚙️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-container">
+            <!-- Pet Display -->
+            <div class="pet-area">
+                <div class="pet-stage">
+                    <div class="time-of-day" id="time-indicator">
+                        <span class="time-icon">☀️</span>
+                        <span class="time-text">Tag</span>
+                    </div>
+
+                    <div class="pet-sprite" id="pet-sprite">
+                        <div class="pet-emoji">🥚</div>
+                        <div class="pet-expression" id="pet-expression">😊</div>
+                    </div>
+
+                    <div class="pet-name" id="pet-name">Ei</div>
+                    <div class="pet-stage-label" id="stage-label">Wartet auf dich...</div>
+                </div>
+
+                <!-- Status Bars -->
+                <div class="status-bars">
+                    <div class="status-item">
+                        <span class="status-icon">🍖</span>
+                        <div class="status-bar-container">
+                            <div class="status-bar hunger-bar" id="hunger-bar"></div>
+                        </div>
+                        <span class="status-value" id="hunger-value">100</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="status-icon">😊</span>
+                        <div class="status-bar-container">
+                            <div class="status-bar happiness-bar" id="happiness-bar"></div>
+                        </div>
+                        <span class="status-value" id="happiness-value">100</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="status-icon">❤️</span>
+                        <div class="status-bar-container">
+                            <div class="status-bar health-bar" id="health-bar"></div>
+                        </div>
+                        <span class="status-value" id="health-value">100</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="status-icon">⚡</span>
+                        <div class="status-bar-container">
+                            <div class="status-bar energy-bar" id="energy-bar"></div>
+                        </div>
+                        <span class="status-value" id="energy-value">100</span>
+                    </div>
+
+                    <div class="status-item">
+                        <span class="status-icon">✨</span>
+                        <div class="status-bar-container">
+                            <div class="status-bar clean-bar" id="clean-bar"></div>
+                        </div>
+                        <span class="status-value" id="clean-value">100</span>
+                    </div>
+                </div>
+
+                <!-- XP Bar -->
+                <div class="xp-container">
+                    <div class="xp-label">XP bis Level <span id="next-level">2</span></div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar" id="xp-bar"></div>
+                    </div>
+                    <div class="xp-text"><span id="current-xp">0</span> / <span id="needed-xp">100</span></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-grid">
+                <button class="action-btn feed-btn" id="feed-btn">
+                    <span class="btn-icon">🍕</span>
+                    <span class="btn-text">Füttern</span>
+                </button>
+
+                <button class="action-btn play-btn" id="play-btn">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">Spielen</span>
+                </button>
+
+                <button class="action-btn clean-btn" id="clean-btn">
+                    <span class="btn-icon">🛁</span>
+                    <span class="btn-text">Waschen</span>
+                </button>
+
+                <button class="action-btn sleep-btn" id="sleep-btn">
+                    <span class="btn-icon">😴</span>
+                    <span class="btn-text">Schlafen</span>
+                </button>
+
+                <button class="action-btn heal-btn" id="heal-btn">
+                    <span class="btn-icon">💊</span>
+                    <span class="btn-text">Heilen</span>
+                </button>
+
+                <button class="action-btn stats-btn" id="stats-btn">
+                    <span class="btn-icon">📊</span>
+                    <span class="btn-text">Stats</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Notifications -->
+        <div class="notification" id="notification"></div>
+
+        <!-- Modals -->
+
+        <!-- Welcome Modal -->
+        <div class="modal" id="welcome-modal">
+            <div class="modal-content welcome-content">
+                <h2>🎉 Willkommen bei TamaGotchi!</h2>
+                <p>Dein virtuelles Haustier wartet auf dich!</p>
+                <div class="input-group">
+                    <label for="pet-name-input">Gib deinem Haustier einen Namen:</label>
+                    <input type="text" id="pet-name-input" placeholder="z.B. Fluffy" maxlength="12">
+                </div>
+                <button class="primary-btn" id="start-game-btn">Abenteuer starten! 🚀</button>
+            </div>
+        </div>
+
+        <!-- Stats Modal -->
+        <div class="modal hidden" id="stats-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📊 Statistiken</h2>
+                    <button class="close-btn" id="close-stats">✕</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Alter</div>
+                        <div class="stat-value" id="age-stat">0 Tage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value" id="level-stat">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Entwicklung</div>
+                        <div class="stat-value" id="evolution-stat">Ei</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Spiele gespielt</div>
+                        <div class="stat-value" id="games-played">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Mahlzeiten</div>
+                        <div class="stat-value" id="meals-fed">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Glücks-Momente</div>
+                        <div class="stat-value" id="happiness-moments">0</div>
+                    </div>
+                </div>
+                <h3>🏆 Erfolge</h3>
+                <div class="achievements-list" id="achievements-list">
+                    <!-- Achievements will be added dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini-Game Modal -->
+        <div class="modal hidden" id="game-modal">
+            <div class="modal-content game-content">
+                <div class="modal-header">
+                    <h2 id="game-title">🎮 Mini-Spiel</h2>
+                    <button class="close-btn" id="close-game">✕</button>
+                </div>
+                <div id="game-area"></div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal hidden" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>⚙️ Einstellungen</h2>
+                    <button class="close-btn" id="close-settings">✕</button>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label>🔊 Sound</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>🔔 Benachrichtigungen</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifications-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>🌙 Dunkelmodus</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="danger-zone">
+                        <h3>⚠️ Gefahrenzone</h3>
+                        <button class="danger-btn" id="reset-btn">Spiel zurücksetzen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
